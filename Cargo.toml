@@ -1,0 +1,23 @@
+[package]
+name = "omada-discovery-proxy"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Discovery proxy for TP-Link Omada EAP devices - forwards broadcasts to controller with spoofed source IP"
+readme = "README.md"
+license = "MIT"
+keywords = ["omada", "tp-link", "eap", "discovery", "network", "proxy"]
+categories = ["network-programming"]
+
+[dependencies]
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0"
+ctrlc = "3.5.1"
+socket2 = "0.5"
+pnet = "0.35"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,23 @@
+[Unit]
+Description=Omada EAP Discovery Proxy
+After=network.target
+
+[Service]
+Type=simple
+# Required: --ip <CONTROLLER_IP> (LoadBalancer IP of Omada Controller)
+# Optional: --source-ip <IP> (default: same as --ip)
+# Optional: --port <PORT> (default: 29810)
+#
+# This service forwards discovery broadcasts to the Omada Controller
+# and relays responses back to EAPs with a spoofed source IP.
+# The controller must have UDP port 29810 exposed on its LoadBalancer service.
+ExecStart=/usr/local/bin/omada-discovery-proxy --ip <CONTROLLER_IP>
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+# Raw sockets require CAP_NET_RAW (or root)
+AmbientCapabilities=CAP_NET_RAW
+
+[Install]
+WantedBy=multi-user.target
